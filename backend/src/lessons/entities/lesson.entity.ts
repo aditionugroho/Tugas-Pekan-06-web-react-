@@ -5,5 +5,5 @@ export class Lesson {
   level: 'Pemula' | 'Menengah';
   duration: number;
   completed: boolean;
-  createdAt: string;
+  createdAt: Date;
 }

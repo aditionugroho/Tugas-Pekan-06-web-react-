@@ -30,13 +30,6 @@ export default function App() {
       return;
     }
 
-  function speak(text) {
-    if (!soundEnabled) return;
-    if (!("speechSynthesis" in window)) {
-      setSpeechError("Maaf, fitur suara tidak didukung oleh browser ini.");
-      return;
-    }
-
     setSpeechError("");
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
@@ -49,7 +42,6 @@ export default function App() {
     utterance.onend = () => {};
     utterance.onerror = () => setSpeechError("Maaf, suara tidak dapat diputar.");
     window.speechSynthesis.speak(utterance);
-  }
   }
 
   function toggleSound() {
